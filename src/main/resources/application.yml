@@ -1,0 +1,25 @@
+spring:
+  cassandra:
+    contact-points: localhost
+    port: 9042
+    keyspace-name: my_keyspace
+    local-datacenter: datacenter1
+    schema-action: create_if_not_exists
+    username: cassandra
+    password: cassandra
+    request:
+      consistency: all
+
+datastax-java-driver:
+  basic:
+    session-name: my-session
+    request:
+      timeout: 10s
+  advanced:
+    connection:
+      init-query-timeout: 10s
+
+cassandra-demo:
+  ttl-seconds: 2592000
+  compaction-window-unit: DAYS
+  compaction-window-size: 1

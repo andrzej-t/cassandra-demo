@@ -1,0 +1,305 @@
+{
+  "info": {
+    "_postman_id": "1de8a7dc-4b28-4252-b8bb-a346fccdfc00",
+    "name": "cassandra-demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "15865319"
+  },
+  "item": [
+    {
+      "name": "USER",
+      "item": [
+        {
+          "name": "REGISTER_USER",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\":\"admin@email\",\n    \"password\":\"{{testAdminPass}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/users/register",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "users",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LOG_IN",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{testAdminPass}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "admin@email",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LOG_OUT",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "user@email",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{testUserPass}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/users/logout",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "users",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ACTIVITY_LOG",
+      "item": [
+        {
+          "name": "GET_USER_ALL_ACTIVITIES",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "admin@email",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{testAdminPass}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/logs/user@email",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "logs",
+                "user@email"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_USER_TIME_RANGE_ACTIVITIES",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{testAdminPass}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "admin@email",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/logs/user@email/2025-04-17T04:00:00.000000Z/2025-04-17T10:00:00.000000Z",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "logs",
+                "user@email",
+                "2025-04-17T04:00:00.000000Z",
+                "2025-04-17T10:00:00.000000Z"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_USER_RECENT_ACTIVITIES",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{testAdminPass}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "admin@email",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/logs/user@email/2",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "logs",
+                "user@email",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "INSERT_ACTIVITY_LOGS_FROM_FILE",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{testAdminPass}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "admin@email",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"pathToFile\":\"/home/big-head/Desktop/activity_logs_tbl.csv\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/logs/import",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "logs",
+                "import"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "GET_PAGE",
+      "item": [
+        {
+          "name": "GET_SECURED_PAGE",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "{{testUserPass}}",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "user@email",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/secured",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "secured"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
